@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FakeXpose - Fake News Detector</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased">
+
+    <!-- INPUT SCREEN -->
+    <div id="inputScreen">
+        <nav class="flex justify-between items-center px-8 py-5">
+            <div class="flex items-center space-x-3">
+                <div class="logo-icon p-2 rounded-xl">
+                    <i class="fas fa-shield-alt text-white text-xl"></i>
+                </div>
+                <span class="text-xl font-extrabold tracking-tight brand-text">Fake<span class="text-cyan-400">X</span>pose</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="text-gray-500 text-xs">Powered by RoBERTa + Google Fact Check</span>
+                <div id="healthBadge" class="status-badge rounded-full px-3 py-1 flex items-center space-x-2">
+                    <div class="w-2 h-2 bg-gray-400 rounded-full" id="healthDot"></div>
+                    <span class="text-gray-400 text-xs font-semibold" id="healthText">Checking...</span>
+                </div>
+            </div>
+        </nav>
+
+        <main class="max-w-6xl mx-auto mt-10 px-6 pb-16">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center space-x-2 tag-pill rounded-full px-4 py-1 mb-6">
+                    <i class="fas fa-microchip text-cyan-400 text-xs"></i>
+                    <span class="text-cyan-300 text-xs font-medium uppercase tracking-widest">AI-Powered Detection Engine</span>
+                </div>
+                <h1 class="text-6xl font-extrabold mb-4 hero-title">Fake News<br><span class="text-cyan-400">Detector</span></h1>
+                <p class="text-gray-400 text-lg">Unmask misinformation with dual-layer AI + fact-check analysis</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 glass-card rounded-3xl p-8 shadow-2xl">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="bg-cyan-900/40 p-2 rounded-lg">
+                            <i class="fas fa-bullseye text-cyan-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">Content Analysis</h3>
+                            <p class="text-gray-400 text-xs">Choose your input method below</p>
+                        </div>
+                    </div>
+
+                    <!-- TABS -->
+                    <div class="flex bg-slate-900/80 rounded-xl p-1 mb-6 border border-white/5">
+                        <button id="textTab" class="flex-1 flex items-center justify-center space-x-2 py-3 rounded-lg tab-active">
+                            <i class="fas fa-file-alt text-sm"></i>
+                            <span class="font-medium">Text Content</span>
+                        </button>
+                        <button id="urlTab" class="flex-1 flex items-center justify-center space-x-2 py-3 rounded-lg text-gray-400 hover:text-white transition-all">
+                            <i class="fas fa-link text-sm"></i>
+                            <span class="font-medium">News URL</span>
+                        </button>
+                    </div>
+
+                    <div class="relative">
+                        <textarea id="newsInput"
+                            class="input-field w-full h-52 rounded-2xl p-6 text-gray-300 placeholder-gray-600 focus:outline-none resize-none transition-all"
+                            placeholder="Paste the news article, headline, or social media post here..."></textarea>
+
+                        <input id="urlInput" type="text"
+                            class="input-field hidden w-full rounded-2xl p-6 text-gray-300 placeholder-gray-600 focus:outline-none transition-all"
+                            placeholder="Paste a news article URL here... (e.g. https://example.com/article)">
+
+                        <div class="absolute bottom-4 right-4 char-counter px-2 py-1 rounded text-[10px] border border-white/5">
+                            <span id="charCount">0</span> chars
+                        </div>
+                    </div>
+
+                    <!-- ERROR -->
+                    <div id="errorBox" class="hidden mt-4 bg-red-900/30 border border-red-500/40 text-red-300 text-sm rounded-xl px-5 py-3 flex items-center space-x-2">
+                        <i class="fas fa-exclamation-circle text-red-400"></i>
+                        <span id="errorText">An error occurred.</span>
+                    </div>
+
+                    <button id="scanButton" class="scan-btn w-full mt-5 py-4 rounded-2xl flex items-center justify-center space-x-3 transition-all group">
+                        <i id="scanIcon" class="fas fa-bolt text-yellow-300 text-base"></i>
+                        <span id="scanText" class="font-bold text-white text-base">Scan & Detect</span>
+                    </button>
+                </div>
+
+                <!-- HISTORY SIDEBAR -->
+                <div id="historySidebar" class="glass-card rounded-3xl p-8 flex flex-col items-center justify-center text-center opacity-80 lg:h-auto h-64">
+                    <div class="w-16 h-16 rounded-full bg-slate-800 flex items-center justify-center mb-4 border border-white/5">
+                        <i class="far fa-clock text-gray-500 text-2xl"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-300">No History Yet</h4>
+                    <p class="text-gray-500 text-xs mt-2 leading-relaxed">Your scan history will appear here</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+    <!-- RESULTS SCREEN -->
+    <div id="resultsScreen" class="hidden">
+        <main class="max-w-5xl mx-auto py-14 px-6">
+            <button onclick="showInputScreen()" class="flex items-center space-x-2 text-gray-400 hover:text-white mb-10 transition-colors group">
+                <i class="fas fa-arrow-left text-sm group-hover:-translate-x-1 transition-transform"></i>
+                <span class="text-sm">Scan another piece of content</span>
+            </button>
+
+            <!-- MAIN RESULT CARD -->
+            <div class="glass-card rounded-3xl p-10 shadow-2xl mb-8 relative overflow-hidden result-card">
+                <div class="absolute top-8 right-8">
+                    <div id="statusBadge" class="border rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider">STATUS</div>
+                </div>
+
+                <div class="flex items-center space-x-6 mb-8">
+                    <div id="statusIconContainer" class="w-20 h-20 rounded-2xl flex items-center justify-center border">
+                        <i id="statusIconMain" class="fas text-3xl"></i>
+                    </div>
+                    <div>
+                        <h1 id="statusTextMain" class="text-6xl font-extrabold tracking-tighter mb-1 hero-title">RESULT</h1>
+                        <p id="statusDescription" class="text-gray-400 text-base"></p>
+                    </div>
+                </div>
+
+                <!-- CONFIDENCE BAR -->
+                <div class="mb-8">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-gray-400 text-sm font-medium">AI Confidence</span>
+                        <span id="confidencePercent" class="text-3xl font-bold">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-800 rounded-full h-3 overflow-hidden border border-white/5">
+                        <div id="confidenceBar" class="h-full rounded-full transition-all duration-1000 ease-out" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- STAT CARDS -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="result-sub-card rounded-xl p-5 border border-white/5">
+                        <i class="fas fa-shield-alt text-blue-400 mb-3 text-lg"></i>
+                        <h4 id="credibilityLevel" class="text-2xl font-bold mb-1">—</h4>
+                        <p class="text-gray-500 text-xs">Credibility</p>
+                    </div>
+                    <div class="result-sub-card rounded-xl p-5 border border-white/5">
+                        <i class="fas fa-eye text-purple-400 mb-3 text-lg"></i>
+                        <h4 id="biasLevel" class="text-2xl font-bold mb-1">—</h4>
+                        <p class="text-gray-500 text-xs">Bias Level</p>
+                    </div>
+                    <div class="result-sub-card rounded-xl p-5 border border-white/5">
+                        <i class="fas fa-exclamation-triangle text-yellow-400 mb-3 text-lg"></i>
+                        <h4 id="redFlags" class="text-2xl font-bold mb-1">—</h4>
+                        <p class="text-gray-500 text-xs">Red Flags</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- API DETAILS CARD -->
+            <div class="glass-card rounded-3xl p-8 mb-8">
+                <h3 class="font-bold text-lg mb-5 flex items-center space-x-2">
+                    <i class="fas fa-database text-cyan-400 text-base"></i>
+                    <span>Detailed Analysis</span>
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="detail-row p-4 rounded-xl">
+                        <p class="text-gray-500 text-xs mb-1 uppercase tracking-wider">Source Type</p>
+                        <p id="detailSource" class="text-gray-200 font-medium text-sm">—</p>
+                    </div>
+                    <div class="detail-row p-4 rounded-xl">
+                        <p class="text-gray-500 text-xs mb-1 uppercase tracking-wider">AI Confidence Score</p>
+                        <p id="detailAiConf" class="text-gray-200 font-medium text-sm">—</p>
+                    </div>
+                    <div class="detail-row p-4 rounded-xl md:col-span-2">
+                        <p class="text-gray-500 text-xs mb-1 uppercase tracking-wider">Fact-Check Database</p>
+                        <p id="detailApiCheck" class="text-gray-200 font-medium text-sm">—</p>
+                    </div>
+                    <div class="detail-row p-4 rounded-xl">
+                        <p class="text-gray-500 text-xs mb-1 uppercase tracking-wider">Analysis Time</p>
+                        <p id="detailTime" class="text-gray-200 font-medium text-sm">—</p>
+                    </div>
+                    <div class="detail-row p-4 rounded-xl">
+                        <p class="text-gray-500 text-xs mb-1 uppercase tracking-wider">Full Verdict</p>
+                        <p id="detailVerdict" class="text-gray-200 font-medium text-sm">—</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INFO CARDS -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="glass-card rounded-2xl p-6 flex flex-col space-y-3">
+                    <div class="bg-blue-900/40 p-3 rounded-xl self-start">
+                        <i class="fas fa-brain text-blue-400"></i>
+                    </div>
+                    <h5 class="font-bold text-base text-gray-100">RoBERTa AI Model</h5>
+                    <p class="text-gray-400 text-sm leading-relaxed">Fine-tuned transformer model trained on thousands of real vs fake articles</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6 flex flex-col space-y-3">
+                    <div class="bg-cyan-900/40 p-3 rounded-xl self-start">
+                        <i class="fas fa-globe text-cyan-400"></i>
+                    </div>
+                    <h5 class="font-bold text-base text-gray-100">Google Fact Check</h5>
+                    <p class="text-gray-400 text-sm leading-relaxed">Cross-referenced against global fact-checking organizations via Google's API</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6 flex flex-col space-y-3">
+                    <div class="bg-green-900/40 p-3 rounded-xl self-start">
+                        <i class="fas fa-newspaper text-green-400"></i>
+                    </div>
+                    <h5 class="font-bold text-base text-gray-100">URL Scraping</h5>
+                    <p class="text-gray-400 text-sm leading-relaxed">Automatically extracts and analyzes full article text from any news URL</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- LOADING OVERLAY -->
+    <div id="loadingOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center">
+        <div class="loading-bg absolute inset-0"></div>
+        <div class="relative z-10 text-center">
+            <div class="loading-spinner mx-auto mb-6"></div>
+            <h3 class="text-white font-bold text-xl mb-2">Analyzing Content...</h3>
+            <p class="text-gray-400 text-sm" id="loadingStage">Running AI model</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

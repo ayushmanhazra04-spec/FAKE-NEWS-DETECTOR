@@ -1,0 +1,188 @@
+/* ===== FONTS ===== */
+body {
+    background: radial-gradient(ellipse at top, #0d1f3c 0%, #0a0f1e 60%, #060a14 100%);
+    min-height: 100vh;
+    color: white;
+    font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ===== BRAND ===== */
+.brand-text {
+    font-family: 'Syne', sans-serif;
+    letter-spacing: -0.02em;
+}
+
+.hero-title {
+    font-family: 'Syne', sans-serif;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+/* ===== LOGO ICON ===== */
+.logo-icon {
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.35);
+}
+
+/* ===== STATUS BADGE ===== */
+.status-badge {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ===== TAG PILL ===== */
+.tag-pill {
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.25);
+}
+
+/* ===== GLASS CARD ===== */
+.glass-card {
+    background: rgba(15, 25, 50, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* ===== INPUTS ===== */
+.input-field {
+    background: rgba(8, 15, 32, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.input-field:focus {
+    border-color: rgba(34, 211, 238, 0.4);
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.08);
+}
+
+/* ===== CHAR COUNTER ===== */
+.char-counter {
+    background: rgba(15, 23, 42, 0.9);
+    color: #64748b;
+}
+
+/* ===== TABS ===== */
+.tab-active {
+    background: linear-gradient(135deg, #0891b2, #6366f1);
+    color: white;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+}
+
+/* ===== SCAN BUTTON ===== */
+.scan-btn {
+    background: linear-gradient(135deg, #0f2a4a 0%, #1a1a3e 100%);
+    border: 1px solid rgba(99, 102, 241, 0.35);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.scan-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(6,182,212,0.12), rgba(99,102,241,0.12));
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.scan-btn:hover::before { opacity: 1; }
+
+.scan-btn:hover {
+    border-color: rgba(99, 102, 241, 0.6);
+    box-shadow: 0 6px 30px rgba(99, 102, 241, 0.2);
+    transform: translateY(-1px);
+}
+
+.scan-btn:active { transform: translateY(0px); }
+
+.scan-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ===== RESULT SUB-CARDS ===== */
+.result-sub-card {
+    background: rgba(8, 15, 32, 0.7);
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: border-color 0.2s;
+}
+
+/* ===== DETAIL ROWS ===== */
+.detail-row {
+    background: rgba(8, 15, 32, 0.5);
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ===== HISTORY ITEMS ===== */
+.history-item {
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.history-item:hover {
+    background: rgba(30, 41, 80, 0.6) !important;
+    border-color: rgba(6, 182, 212, 0.3) !important;
+    transform: translateX(3px);
+}
+
+/* ===== STATUS COLORS ===== */
+.status-fake { color: #ef4444; }
+.status-real { color: #10b981; }
+
+/* ===== LOADING OVERLAY ===== */
+.loading-bg {
+    background: rgba(6, 10, 20, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+.loading-spinner {
+    width: 56px;
+    height: 56px;
+    border: 3px solid rgba(255,255,255,0.08);
+    border-top-color: #22d3ee;
+    border-right-color: #6366f1;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ===== RESULT CARD GLOW ===== */
+.result-card-fake {
+    box-shadow: 0 0 40px rgba(239, 68, 68, 0.08), inset 0 0 40px rgba(239, 68, 68, 0.04);
+}
+
+.result-card-real {
+    box-shadow: 0 0 40px rgba(16, 185, 129, 0.08), inset 0 0 40px rgba(16, 185, 129, 0.04);
+}
+
+/* ===== PULSE ===== */
+@keyframes pulse-slow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.animate-pulse-slow { animation: pulse-slow 3s ease-in-out infinite; }
+
+/* ===== FADE IN ===== */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeInUp 0.4s ease both; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.1);
+    border-radius: 99px;
+}
